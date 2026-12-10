@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Starobinsky · Cloud &amp; Infrastructure Engineer</title>
+<meta name="description" content="Eric Starobinsky: AWS Certified Solutions Architect building secure, scalable AWS and hybrid VMware Cloud infrastructure. Founder of Digital Culture IT Solutions.">
+<meta name="author" content="Eric Starobinsky">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="canonical" href="https://estarobi50.github.io/cloud-portfolio/">
+<!-- OpenGraph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eric Starobinsky · Cloud &amp; Infrastructure Engineer">
+<meta property="og:description" content="AWS and hybrid VMware Cloud infrastructure, documented end to end. Projects, stack and contact.">
+<meta property="og:url" content="https://estarobi50.github.io/cloud-portfolio/">
+<meta property="og:image" content="https://estarobi50.github.io/cloud-portfolio/og-image.png"><!-- [TODO: Add detail] add a 1200x630 og-image.png -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Apply saved/OS theme before paint to avoid a flash.
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #0A0A0B;
+    --elev: #141416;
+    --elev-2: #1B1B1E;
+    --border: #26262A;
+    --text: #F4F4F5;
+    --muted: #A1A1AA;
+    --faint: #71717A;
+    --accent: #6366F1;          /* electric indigo */
+    --accent-soft: rgba(99,102,241,.14);
+    --accent-text: #A5B4FC;
+    --radius: 14px;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --max: 1120px;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #FAFAFA;
+    --elev: #FFFFFF;
+    --elev-2: #F4F4F5;
+    --border: #E4E4E7;
+    --text: #0A0A0B;
+    --muted: #52525B;
+    --faint: #71717A;
+    --accent: #4F46E5;
+    --accent-soft: rgba(79,70,229,.09);
+    --accent-text: #4338CA;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 12px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .2s;
+  }
+  .nav.scrolled { border-bottom-color: var(--border); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .mark {
+    width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--text); color: var(--bg); font: 600 12px/1 var(--mono);
+  }
+  .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { padding: 8px 12px; border-radius: 8px; color: var(--muted); font-size: 14px; transition: color .15s, background .15s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--elev); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--faint); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  [data-theme="dark"] .i-sun, [data-theme="light"] .i-moon { display: none; }
+  .menu-btn { display: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+    border-radius: 10px; font-size: 14px; font-weight: 500; border: 1px solid var(--border);
+    background: var(--elev); color: var(--text); cursor: pointer; font-family: inherit;
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--faint); transform: translateY(-1px); }
+  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-primary:hover { border-color: var(--text); opacity: .92; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 112px 0 88px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto; height: 620px; pointer-events: none;
+    background: radial-gradient(600px 300px at 30% 30%, var(--accent-soft), transparent 70%);
+  }
+  .hero .wrap { position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono);
+    color: var(--muted); border: 1px solid var(--border); background: var(--elev);
+    padding: 7px 12px; border-radius: 999px; letter-spacing: .02em;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.25rem); line-height: 1.04; letter-spacing: -.035em;
+    font-weight: 600; margin: 24px 0 22px; max-width: 16ch;
+  }
+  h1 .soft { color: var(--muted); }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .socials { display: flex; gap: 8px; margin-left: 6px; }
+  .hero-meta {
+    margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+    border-top: 1px solid var(--border); padding-top: 24px; gap: 24px;
+  }
+  .hero-meta dt { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 8px; }
+  .hero-meta dd { margin: 0; font-size: 15px; }
+  .hero-meta a { border-bottom: 1px solid var(--border); transition: border-color .15s; }
+  .hero-meta a:hover { border-color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .sec-label { font: 500 12px/1 var(--mono); color: var(--accent-text); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 14px; }
+  h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); letter-spacing: -.025em; line-height: 1.15; font-weight: 600; margin: 0; }
+  .sec-sub { color: var(--muted); max-width: 46ch; margin: 0; font-size: 15px; }
+
+  /* ---------- Projects (bento) ---------- */
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
+  .card {
+    grid-column: span 3; background: var(--elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 16px;
+    position: relative; transition: border-color .2s, transform .2s, background .2s;
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); transform: translateY(-2px); }
+  .card.wide { grid-column: span 4; }
+  .card.narrow { grid-column: span 2; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tag { font: 500 11px/1 var(--mono); color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
+  .badge { font: 500 11px/1 var(--mono); color: var(--accent-text); background: var(--accent-soft); padding: 5px 8px; border-radius: 6px; }
+  .card h3 { font-size: 1.2rem; letter-spacing: -.015em; margin: 0; font-weight: 600; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .pills li {
+    font: 400 12px/1 var(--mono); color: var(--text); background: var(--elev-2);
+    border: 1px solid var(--border); padding: 6px 9px; border-radius: 6px;
+  }
+  .card-links { display: flex; gap: 18px; margin-top: auto; padding-top: 8px; font-size: 14px; }
+  .card-links a, .card-links span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .card-links a:hover { color: var(--text); }
+  .card-links svg { width: 15px; height: 15px; }
+  .card-links .arrow { transition: transform .15s; }
+  .card-links a:hover .arrow { transform: translate(2px,-2px); }
+  .more-head { display:flex; justify-content:space-between; align-items:baseline; margin: 56px 0 16px; gap:16px; flex-wrap:wrap; }
+  .more-head h3 { margin:0; font-size:1.1rem; font-weight:600; letter-spacing:-.01em; }
+  .grid-sm { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:16px; }
+  .card.sm { grid-column:auto; padding:22px; gap:12px; }
+  .card.sm h3 { font-size:1rem; }
+  .card.sm p { font-size:14px; }
+  @media (max-width: 960px) { .grid-sm { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid-sm { grid-template-columns: 1fr; } }
+  .more-repos { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .more-repos a { color: var(--text); border-bottom: 1px solid var(--border); }
+  .more-repos a:hover { border-color: var(--accent); }
+
+  /* ---------- Live activity ---------- */
+  .activity { margin-top: 56px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .activity-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--elev); border-bottom: 1px solid var(--border); font: 500 12px/1 var(--mono); color: var(--muted); }
+  .activity ol { list-style: none; margin: 0; padding: 0; }
+  .activity li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .activity li:last-child { border-bottom: 0; }
+  .activity li a:hover { color: var(--accent-text); }
+  .activity time, .activity .lang { font: 400 12px/1.6 var(--mono); color: var(--faint); }
+  .activity .lang { margin-left: 10px; }
+
+  /* ---------- Stack ---------- */
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .stack-col { background: var(--elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .stack-col h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
+  .stack-col .hint { margin: 0 0 18px; color: var(--faint); font-size: 13px; }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .about-intro p { color: var(--muted); margin: 18px 0 0; }
+  .principles { display: grid; gap: 0; border-top: 1px solid var(--border); }
+  .principle { display: grid; grid-template-columns: 44px 1fr; gap: 8px 16px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .principle .num { font: 500 13px/1.6 var(--mono); color: var(--accent-text); }
+  .principle h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+  .principle p { grid-column: 2; margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--elev); border: 1px solid var(--border); border-radius: 20px;
+    padding: clamp(36px, 6vw, 72px); text-align: center; position: relative; overflow: hidden;
+  }
+  .contact::before { content: ""; position: absolute; inset: auto 0 -60% 0; height: 100%; background: radial-gradient(50% 50% at 50% 50%, var(--accent-soft), transparent 70%); pointer-events: none; }
+  .contact > * { position: relative; }
+  .contact h2 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 20ch; margin: 0 auto 16px; }
+  .contact p { color: var(--muted); max-width: 52ch; margin: 0 auto 32px; }
+  .email-box {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px;
+    border: 1px solid var(--border); background: var(--bg); border-radius: 12px; max-width: 100%;
+  }
+  .email-box a { font: 500 15px/1 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy-btn { position: relative; }
+  .copy-btn .i-check { display: none; color: #22C55E; }
+  .copy-btn.copied .i-copy { display: none; }
+  .copy-btn.copied .i-check { display: block; }
+  .contact .cta-row { justify-content: center; margin-top: 24px; }
+  .sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  footer { padding: 40px 0 56px; color: var(--faint); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Color system ---------- */
+  :root { --grad: linear-gradient(100deg, #818CF8 0%, #A78BFA 35%, #22D3EE 100%); --accent-2: #22D3EE; }
+  [data-theme="light"] { --grad: linear-gradient(100deg, #4F46E5 0%, #7C3AED 40%, #0891B2 100%); --accent-2: #0891B2; }
+  .c-blue{--c:#60A5FA} .c-teal{--c:#2DD4BF} .c-pink{--c:#F472B6} .c-violet{--c:#A78BFA}
+  .c-amber{--c:#FBBF24} .c-rose{--c:#FB7185} .c-emerald{--c:#34D399} .c-red{--c:#F87171} .c-cyan{--c:#22D3EE}
+  [data-theme="light"] .c-blue{--c:#2563EB} [data-theme="light"] .c-teal{--c:#0D9488} [data-theme="light"] .c-pink{--c:#DB2777}
+  [data-theme="light"] .c-violet{--c:#7C3AED} [data-theme="light"] .c-amber{--c:#B45309} [data-theme="light"] .c-rose{--c:#E11D48}
+  [data-theme="light"] .c-emerald{--c:#059669} [data-theme="light"] .c-red{--c:#DC2626} [data-theme="light"] .c-cyan{--c:#0891B2}
+
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .soft { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sec-label { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .mark { background: linear-gradient(135deg,#4F46E5,#7C3AED 55%,#0891B2); color: #fff; }
+  .btn-primary { background: linear-gradient(100deg,#4F46E5,#7C3AED 55%,#0891B2); color: #fff; font-weight: 600; border-color: transparent; box-shadow: 0 6px 24px -8px rgba(99,102,241,.6); }
+  .btn-primary:hover { border-color: transparent; opacity: 1; filter: brightness(1.08); }
+  .hero::before {
+    background:
+      radial-gradient(520px 320px at 22% 30%, rgba(99,102,241,.28), transparent 70%),
+      radial-gradient(460px 300px at 70% 15%, rgba(34,211,238,.18), transparent 70%),
+      radial-gradient(380px 260px at 88% 60%, rgba(244,114,182,.12), transparent 70%);
+  }
+  [data-theme="light"] .hero::before { opacity: .6; }
+  .hero-meta a:hover { border-color: var(--accent-2); }
+
+  .card[class*="c-"] { overflow: hidden; }
+  .card[class*="c-"]::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: linear-gradient(90deg, var(--c), transparent 85%); opacity: .9;
+  }
+  .card[class*="c-"]::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(420px 200px at 0% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%);
+  }
+  .card[class*="c-"]:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--border)); box-shadow: 0 12px 40px -18px color-mix(in srgb, var(--c) 60%, transparent); }
+  .card[class*="c-"]:hover::after { opacity: 1; }
+  .card[class*="c-"] .tag { color: var(--c); }
+  .card[class*="c-"] .badge { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .card[class*="c-"] .pills li { border-color: color-mix(in srgb, var(--c) 22%, var(--border)); }
+  .card[class*="c-"] .card-links a:hover { color: var(--c); }
+
+  .stack-col[class*="c-"] { position: relative; overflow: hidden; border-top: 2px solid var(--c); }
+  .stack-col[class*="c-"] h3 { color: var(--c); }
+  .stack-col[class*="c-"] .pills li { background: color-mix(in srgb, var(--c) 9%, var(--elev-2)); border-color: color-mix(in srgb, var(--c) 25%, var(--border)); }
+
+  .principle .num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+  .contact { border-color: transparent; background:
+      linear-gradient(var(--elev), var(--elev)) padding-box,
+      var(--grad) border-box; border: 1px solid transparent; }
+  .contact::before { background:
+      radial-gradient(40% 50% at 30% 50%, rgba(99,102,241,.22), transparent 70%),
+      radial-gradient(40% 50% at 70% 50%, rgba(34,211,238,.16), transparent 70%); }
+  .activity-head span:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); margin-right: 8px; vertical-align: middle; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .card, .card.wide, .card.narrow { grid-column: span 6; }
+    .stack { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    .menu-btn { display: grid; }
+    .nav-links {
+      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; padding: 12px 16px 18px;
+      background: var(--bg); border-bottom: 1px solid var(--border); display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 12px; }
+    .nav .btn-cta { display: none; }
+    .hero { padding: 72px 0 64px; }
+    .hero-meta { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+    .stack { grid-template-columns: 1fr; }
+    .socials { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.3-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.75.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5C9.4 18.7 8.1 15.5 8.1 12S9.4 5.3 12 2.5Z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.7 5-2.7 5 2.7-1.5-7.7"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <nav class="wrap" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="Eric Starobinsky, back to top">
+      <span class="mark" aria-hidden="true">ES</span>
+      <span>Eric Starobinsky</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="btn btn-primary btn-cta" href="#contact">Get in Touch</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>AWS · Cloud Engineering · Infrastructure</span>
+      <h1 id="hero-title">I design and build secure, scalable cloud infrastructure <span class="soft">on AWS and VMware Cloud.</span></h1>
+      <p class="lede">25+ years building practical, scalable, hybrid cloud solutions. I'm the founder of Digital Culture IT Solutions, an IT consulting firm, and I document every build step by step so teams can run it after I hand it over.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/estarobi50" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg>GitHub Profile
+        </a>
+        <div class="socials">
+          <a class="icon-btn" href="https://www.linkedin.com/in/TODO" target="_blank" rel="noopener" aria-label="LinkedIn"><!-- [TODO: Add detail] LinkedIn URL --><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a class="icon-btn" href="https://digitalcultureit.com" target="_blank" rel="noopener" aria-label="Digital Culture IT Solutions website"><svg aria-hidden="true"><use href="#i-globe"/></svg></a>
+          <a class="icon-btn" href="mailto:DigitalCultureits@gmail.com" aria-label="Email Eric"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Certification</dt><dd><a href="https://www.credly.com/badges/d6cf74ac-b8e8-4552-b395-e62c33520891/linked_in?t=tbw3d1" target="_blank" rel="noopener">AWS Certified Solutions Architect – Associate</a></dd></div>
+        <div><dt>Focus</dt><dd>AWS networking, hosting, VMware Cloud on AWS</dd></div>
+        <div><dt>Company</dt><dd><a href="https://digitalcultureit.com" target="_blank" rel="noopener">Digital Culture IT Solutions</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">01 · Featured work</p>
+          <h2 id="projects-title">Selected projects</h2>
+        </div>
+        <p class="sec-sub">Real builds, each documented end to end in its repository with architecture, deployment steps and lessons learned.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card c-blue wide reveal">
+          <div class="card-top"><span class="tag">Hybrid cloud · VMware</span><span class="badge">Enterprise</span></div>
+          <h3>Two-SDDC VMware Cloud on AWS deployment</h3>
+          <p>Extended an on-premises data center into AWS by deploying two VMware SDDCs on i4i.metal hosts: an 11-host cluster for server workloads and a 3-host cluster dedicated to Omnissa Horizon VDI. Grouped them behind a VMware Managed Transit Gateway, connected it to on-prem over Direct Connect and to a shared services VPC through AWS Transit Gateway, and linked both vCenters in Hybrid Linked Mode for one management view.</p>
+          <ul class="pills" aria-label="Tech stack">
+            <li>VMware Cloud on AWS</li><li>NSX-T</li><li>vSAN</li><li>HCX</li><li>Direct Connect</li><li>Transit Gateway</li><li>Omnissa Horizon</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/estarobi50/Deploying-vmware-sddc-to-aws" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card c-teal narrow reveal">
+          <div class="card-top"><span class="tag">Storage · VMware</span></div>
+          <h3>FSx for NetApp ONTAP datastore for VMware Cloud</h3>
+          <p>Added a supplemental external NFS datastore to a VMC on AWS cluster, mounted on every ESXi host. Placed FSx in a new CIDR on the existing Connected VPC, which skipped the SDDC Group and Transit Connect setup of the reference architecture.</p>
+          <ul class="pills" aria-label="Tech stack"><li>FSx for ONTAP</li><li>VMC on AWS</li><li>VPC</li><li>NFS</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/estarobi50/fsx-ontap-nfs-datastore-vmware-cloud" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card c-pink narrow reveal">
+          <div class="card-top"><span class="tag">AI · Serverless</span><span class="badge">Private repo</span></div>
+          <h3>Jeanie: AI denim fit finder</h3>
+          <p>A React app that reads a shopper's photo with the Claude API, classifies body shape and recommends jean cuts. Runs serverless on Lambda behind CloudFront with WAF, keeps the API key server-side, and is defined in AWS CDK.</p>
+          <ul class="pills" aria-label="Tech stack"><li>React</li><li>Express</li><li>Lambda</li><li>API Gateway</li><li>CloudFront</li><li>AWS CDK</li><li>Claude API</li></ul>
+          <div class="card-links">
+            <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Code available on request</span>
+            <!-- [TODO: Add detail] live demo URL, if you want one public -->
+          </div>
+        </article>
+
+        <article class="card c-violet wide reveal">
+          <div class="card-top"><span class="tag">Compute · High availability</span></div>
+          <h3>Self-healing web tier with Auto Scaling and ALB</h3>
+          <p>Built a web tier that launches and replaces its own servers. A golden AMI and launch template feed an Auto Scaling Group whose instances register automatically with an Application Load Balancer target group, while security groups keep the backend reachable only through the load balancer. Each page reports the serving instance, so traffic distribution can be verified in the browser.</p>
+          <ul class="pills" aria-label="Tech stack"><li>EC2</li><li>Auto Scaling</li><li>ALB</li><li>Launch Templates</li><li>Systems Manager</li><li>Apache</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/estarobi50/AWS-Auto-Scaling-Group-Application-Load-Balancer-ALB-" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card c-amber reveal">
+          <div class="card-top"><span class="tag">Hosting · Edge</span><span class="badge">In production</span></div>
+          <h3>Secure static hosting for digitalcultureit.com</h3>
+          <p>Serves the company site from S3 through CloudFront with HTTPS, edge caching and Shield Standard DDoS protection. Route 53 Alias records and one ACM certificate cover both the apex and www domains, and the repo documents the gotchas (us-east-1 certs, cache invalidation) that trip people up.</p>
+          <ul class="pills" aria-label="Tech stack"><li>S3</li><li>CloudFront</li><li>Route 53</li><li>ACM</li><li>AWS CLI</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/estarobi50/secure-s3-cloudfront-site" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="https://digitalcultureit.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg>Live site<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card c-rose reveal">
+          <div class="card-top"><span class="tag">Design + cloud · Client</span><span class="badge">Proof of concept</span></div>
+          <h3>Haworth Dental: website and practice-owned hosting</h3>
+          <p>Took a dental practice from design system to deployable site: a hand-built responsive page with self-hosted fonts and no patient data collected, plus a runbook for hosting it in an AWS account the practice owns, using a private S3 bucket behind CloudFront with Origin Access Control, MFA and CloudTrail.</p>
+          <ul class="pills" aria-label="Tech stack"><li>HTML/CSS/JS</li><li>S3 + OAC</li><li>CloudFront</li><li>Route 53</li><li>CloudTrail</li></ul>
+          <div class="card-links">
+            <a href="https://github.com/estarobi50/haworth-dental" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <!-- [TODO: Add detail] preview URL, if one exists -->
+          </div>
+        </article>
+      </div>
+
+      <div class="more-head"><h3>More projects</h3></div>
+      <div class="grid-sm">
+        <article class="card c-emerald sm reveal">
+          <span class="tag">Networking</span>
+          <h3>Multi-AZ custom VPC from scratch</h3>
+          <p>A production-style network with public and private subnets across two Availability Zones. Private instances reach out through a NAT Gateway and stay unreachable from the internet.</p>
+          <ul class="pills" aria-label="Tech stack"><li>VPC</li><li>NAT Gateway</li><li>Route Tables</li><li>EC2</li><li>CloudFormation</li></ul>
+          <div class="card-links"><a href="https://github.com/estarobi50/AWS-Custom-VPC-Build" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card c-red sm reveal">
+          <span class="tag">Security</span>
+          <h3>Private EC2 access without SSH</h3>
+          <p>Shell access to a private instance through Systems Manager Session Manager: no port 22, no key pairs, no public IP. Includes a fully private variant using VPC interface endpoints.</p>
+          <ul class="pills" aria-label="Tech stack"><li>Systems Manager</li><li>EC2</li><li>IAM</li><li>VPC Endpoints</li><li>AWS CLI</li></ul>
+          <div class="card-links"><a href="https://github.com/estarobi50/EC2-SSM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card c-cyan sm reveal">
+          <span class="tag">Load balancing</span>
+          <h3>Path-based routing with an ALB</h3>
+          <p>One internet-facing Application Load Balancer sends requests to separate backend apps by URL path, each with its own target group and EC2 instances bootstrapped by user-data scripts.</p>
+          <ul class="pills" aria-label="Tech stack"><li>ALB</li><li>Target Groups</li><li>EC2</li><li>Bash</li></ul>
+          <div class="card-links"><a href="https://github.com/estarobi50/Setting-up-an-application-load-balancer-ALB-" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card c-pink sm reveal">
+          <span class="tag">AI workflow</span>
+          <h3>Editing GitHub repos from Claude via REST</h3>
+          <p>Shows Claude reading, creating and updating repository files through the GitHub REST API with no connector, local git or IDE, used to maintain the Digital Culture sites.</p>
+          <ul class="pills" aria-label="Tech stack"><li>Claude</li><li>GitHub REST API</li><li>curl</li><li>HTML</li></ul>
+          <div class="card-links"><a href="https://github.com/estarobi50/Claude-Code" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+
+      <p class="more-repos">More builds, including an EFS infrastructure lab and production account setup, are on my <a href="https://github.com/estarobi50?tab=repositories" target="_blank" rel="noopener">GitHub repositories page</a>.</p>
+
+      <!-- Live from GitHub: fills in on the visitor's browser, hidden if the API is unreachable -->
+      <div class="activity" id="activity" hidden>
+        <div class="activity-head"><span>Recently updated on GitHub</span><span id="activity-count"></span></div>
+        <ol id="activity-list" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">02 · Technical stack</p>
+          <h2 id="skills-title">What I build with</h2>
+        </div>
+        <p class="sec-sub">Taken from the services, languages and dependencies used across my repositories.</p>
+      </div>
+      <div class="stack">
+        <div class="stack-col c-amber reveal">
+          <h3>AWS</h3><p class="hint">Networking, compute, edge and security</p>
+          <ul class="pills">
+            <li>VPC</li><li>EC2</li><li>Auto Scaling</li><li>ALB</li><li>Systems Manager</li><li>EFS</li><li>S3</li><li>CloudFront</li><li>Route 53</li><li>ACM</li><li>IAM</li><li>Lambda</li><li>API Gateway</li><li>WAF</li><li>CloudWatch</li><li>CloudTrail</li><li>Transit Gateway</li><li>Direct Connect</li><li>FSx for ONTAP</li><li>Cognito</li><li>Budgets + SNS</li>
+          </ul>
+        </div>
+        <div class="stack-col c-teal reveal">
+          <h3>Hybrid cloud &amp; infrastructure</h3><p class="hint">Virtualization, storage and IaC</p>
+          <ul class="pills">
+            <li>VMware Cloud on AWS</li><li>vSphere</li><li>vCenter</li><li>vSAN</li><li>NSX-T</li><li>HCX</li><li>Omnissa Horizon</li><li>NetApp ONTAP</li><li>Active Directory</li><li>CloudFormation</li><li>AWS CDK</li>
+          </ul>
+        </div>
+        <div class="stack-col c-violet reveal">
+          <h3>Languages, frameworks &amp; tools</h3><p class="hint">App code, scripting and delivery</p>
+          <ul class="pills">
+            <li>HTML5</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Express</li><li>Node.js</li><li>Bash</li><li>PowerShell</li><li>Python</li><li>VBA</li><li>YAML</li><li>Claude API</li><li>Amplify UI</li><li>WordPress</li><li>Git + GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="about-intro reveal">
+        <p class="sec-label">03 · About</p>
+        <h2 id="about-title">How I approach infrastructure</h2>
+        <p>I've spent 25+ years building hybrid and cloud systems, and today I run Digital Culture IT Solutions, helping organizations and small businesses move to, host on and secure AWS.</p>
+        <p>I'm looking for web development and hosting projects, and for work engineering cloud solutions that solve real business problems, from a small business that needs a fast, secure website to an organization extending its data center into AWS.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal"><span class="num">01</span><h3>Secure by default</h3><p>No open SSH where Systems Manager will do, MFA on every account, private buckets behind Origin Access Control, and secrets kept server-side, never in the browser.</p></div>
+        <div class="principle reveal"><span class="num">02</span><h3>Document it so someone else can run it</h3><p>Every repo carries the architecture, the exact deployment steps and a "Key Learnings" section, so a build can be repeated, audited or handed over.</p></div>
+        <div class="principle reveal"><span class="num">03</span><h3>Make cost trade-offs explicit</h3><p>I write down why a choice was made, like a Lambda environment variable over Secrets Manager at low volume, and when that choice should flip.</p></div>
+        <div class="principle reveal"><span class="num">04</span><h3>Clients own what they pay for</h3><p>Client sites go into accounts registered to the client, with named, revocable admin access for me instead of shared passwords.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact reveal">
+        <p class="sec-label">04 · Contact</p>
+        <h2 id="contact-title">Have a cloud project or a role in mind?</h2>
+        <p>I'm open to consulting engagements, collaborations and cloud engineering opportunities. Email is the fastest way to reach me.</p>
+        <div class="email-box">
+          <a href="mailto:DigitalCultureits@gmail.com" id="email">DigitalCultureits@gmail.com</a>
+          <button class="icon-btn copy-btn" id="copy-btn" type="button" aria-label="Copy email address">
+            <svg class="i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="i-check" aria-hidden="true"><use href="#i-check"/></svg>
+          </button>
+          <span class="sr-status" id="copy-status" role="status"></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://github.com/estarobi50" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/TODO" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="btn" href="https://www.credly.com/badges/d6cf74ac-b8e8-4552-b395-e62c33520891/linked_in?t=tbw3d1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-award"/></svg>AWS certification</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Eric Starobinsky · Digital Culture IT Solutions</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Theme toggle
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0A0A0B' : '#FAFAFA');
+  });
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menu-btn'), links = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Nav border on scroll + active section link
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function () { nav.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  var navLinks = links.querySelectorAll('a');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['projects', 'skills', 'about', 'contact'].forEach(function (id) { spy.observe(document.getElementById(id)); });
+
+    // Gentle reveal
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-btn'), status = document.getElementById('copy-status');
+  copyBtn.addEventListener('click', function () {
+    var email = document.getElementById('email').textContent.trim();
+    var done = function () {
+      copyBtn.classList.add('copied'); status.textContent = 'Email address copied';
+      setTimeout(function () { copyBtn.classList.remove('copied'); status.textContent = ''; }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done, fallback); else fallback();
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = email; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(t);
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Live GitHub activity: public repos, newest pushes first. Hidden on any failure.
+  var box = document.getElementById('activity'), list = document.getElementById('activity-list');
+  fetch('https://api.github.com/users/estarobi50/repos?per_page=100&sort=pushed')
+    .then(function (r) { if (!r.ok) throw r; return r.json(); })
+    .then(function (repos) {
+      repos = repos.filter(function (r) { return !r.fork && r.name !== 'estarobi50'; });
+      if (!repos.length) return;
+      document.getElementById('activity-count').textContent = repos.length + ' public repos';
+      var fmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      repos.slice(0, 5).forEach(function (r) {
+        var li = document.createElement('li');
+        var left = document.createElement('div');
+        var a = document.createElement('a'); a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = r.name.replace(/-+$/, '').replace(/-/g, ' ');
+        left.appendChild(a);
+        if (r.language) { var l = document.createElement('span'); l.className = 'lang'; l.textContent = r.language; left.appendChild(l); }
+        var t = document.createElement('time'); t.dateTime = r.pushed_at; t.textContent = fmt.format(new Date(r.pushed_at));
+        li.appendChild(left); li.appendChild(t); list.appendChild(li);
+      });
+      box.hidden = false;
+    })
+    .catch(function () { /* keep hidden */ });
+})();
+</script>
+</body>
+</html>
